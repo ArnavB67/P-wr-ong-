@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dyrlqt57hx1x1"]
+
+[ext_resource type="Script" uid="uid://pve5yqeppn1" path="res://Scripts/pong_ball.gd" id="1_hvie4"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ubmik"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ubmik"]
+
+[node name="PongBall" type="CharacterBody2D" unique_id=571688476]
+script = ExtResource("1_hvie4")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=332641237]
+position = Vector2(0, 1.9073486e-06)
+scale = Vector2(20.022678, 20.000004)
+mesh = SubResource("SphereMesh_ubmik")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1427776453]
+shape = SubResource("CircleShape2D_ubmik")

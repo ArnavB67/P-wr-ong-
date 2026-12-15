@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b4uip47difa2y"]
+
+[ext_resource type="Script" uid="uid://bq71yi0m6qq01" path="res://Scripts/player.gd" id="1_v0iea"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvnsp"]
+albedo_color = Color(0.44705883, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ubmik"]
+material = SubResource("StandardMaterial3D_cvnsp")
+
+[sub_resource type="Gradient" id="Gradient_v0iea"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.44705883, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vgqql"]
+gradient = SubResource("Gradient_v0iea")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubmik"]
+size = Vector2(20, 27)
+
+[node name="Player" type="CharacterBody2D" unique_id=1938993815]
+script = ExtResource("1_v0iea")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1716469936]
+position = Vector2(2.3841858e-07, 3.5000005)
+scale = Vector2(20, 76.32)
+mesh = SubResource("BoxMesh_ubmik")
+texture = SubResource("GradientTexture2D_vgqql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2057928895]
+visible = false
+position = Vector2(0, 3.5)
+scale = Vector2(1, 2.8266666)
+shape = SubResource("RectangleShape2D_ubmik")
