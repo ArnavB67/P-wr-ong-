@@ -6,6 +6,8 @@ var Speed = 450
 var Direction = Vector2.ZERO
 const PongBall = preload("uid://dyrlqt57hx1x1")
 signal Scored
+var ActiveEffects = ["Mitosis"]
+var BounceCount = 0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -33,6 +35,14 @@ func _process(delta: float) -> void:
 		elif Collider.has_method("Smash"):
 			Speed = min(Speed+10,1000)
 			modulate = Color.WHITE
+		
+		if "Mitosis" in ActiveEffects and Collider.has_method("Smash"):
+			BounceCount+=1
+			if BounceCount>=3:
+				BounceCount = 0
+				if get_parent().has_method("SpawnClone"):
+					get_parent().SpawnClone(global_position,Direction+Vector2(sign(Direction.x),randf_range(-0.3,0.3)),Speed)
+		
 
 func ModerateAngle():
 	var Xminimum= 0.5

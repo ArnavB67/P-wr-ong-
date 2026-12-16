@@ -2,33 +2,99 @@ extends CanvasLayer
 
 @onready var p_1_score: Label = $P1Score
 @onready var p_2_score: Label = $P2Score
+@onready var mystery: Panel = $Mystery
+@onready var label: Label = $Mystery/Label
 
 const PongBall:PackedScene = preload("res://Scenes/pong_ball.tscn")
 
 var P1Score = 0
 var P2Score = 0
+var Effects = ["Mitosis","Drunken Ball","Unpredictable Bounce","Micro Ball","Inflation","Bouncy Ball"]
+var ActiveEffects =[]
+var MileStones = [3,7,11,15,18,20]
+var MileStoneIndex = 0
+var BallCount = 0
+var MaxBalls= 5
 
+func CheckThreshold():
+	var HigherScore = max(P1Score,P2Score)
+	if MileStoneIndex<MileStones.size() and HigherScore>=MileStones[MileStoneIndex]:
+		MileStoneIndex+=1
+		MysteryEffect()
+		ClearBalls()
+	else:
+		if BallCount==0:
+			SpawnBall()
+
+func MysteryEffect():
+	var AvailableEffects = []
+	for Effect in Effects:
+		if Effect not in ActiveEffects:
+			AvailableEffects.append(Effect)
+	if AvailableEffects.is_empty():
+		SpawnBall()
+		return
+	get_tree().paused =true
+	mystery.show()
+	var Index = randi_range(0,AvailableEffects.size()-1)
+	if AvailableEffects.size()>1:
+		var Delay = 0.04
+		for i in range(30):
+			Index = (Index+1)%AvailableEffects.size()
+			label.text = AvailableEffects[Index]
+			await get_tree().create_timer(Delay,true).timeout
+			Delay*=1.12
+	var ChosenEffect = AvailableEffects.pick_random()
+	ActiveEffects.append(ChosenEffect)
+	label.text = "!! "+ChosenEffect+" !!"
+	label.modulate = Color(1.0, 0.753, 0.259, 1.0)
+	await get_tree().create_timer(1.2,true).timeout
+	mystery.hide()
+	get_tree().paused = false
+	SpawnBall()
+	label.modulate = Color.WHITE
+	
 func SpawnBall():
+	BallCount+=1
 	var Ball = PongBall.instantiate()
 	Ball.global_position = Vector2(576,randi_range(50,600))
 	Ball.Scored.connect(OnScored)
 	add_child(Ball)
-	
+
+func SpawnClone(Position,Direction,StartSpeed):
+	if BallCount>=MaxBalls:
+		return
+	BallCount+=1
+	var NewBall= PongBall.instantiate()
+	NewBall.global_position = Position+Direction*20
+	NewBall.Scored.connect(OnScored)
+	add_child(NewBall)
+	NewBall.Direction= Direction.normalized()
+	NewBall.Speed = StartSpeed
+
+func ClearBalls():
+	for Child in get_children():
+		if Child.has_signal("Scored"):
+			Child.queue_free()
+	BallCount = 0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	SpawnBall()
+	mystery.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
 func OnScored(SideScored):
+	BallCount = max(BallCount-1,0)
 	if SideScored == "Left":
 		P2Score+=1
 	else:
 		P1Score+=1
 	UpdateScoreBoard()
-	SpawnBall()
+	CheckThreshold()
 
 func UpdateScoreBoard():
 	p_1_score.text = str(P1Score)
