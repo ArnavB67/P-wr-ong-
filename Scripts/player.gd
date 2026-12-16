@@ -45,7 +45,7 @@ func SmashSuccess():
 	BallSmashed= true
 	modulate = Color(0.485, 0.639, 1.0, 1.0)
 	if Engine.time_scale ==1:
-		Engine.time_scale == 0.05
+		Engine.time_scale = 0.05
 		await get_tree().create_timer(0.05,true,false,true).timeout
 		Engine.time_scale =1
 		

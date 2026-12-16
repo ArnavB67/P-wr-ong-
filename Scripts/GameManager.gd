@@ -9,9 +9,9 @@ const PongBall:PackedScene = preload("res://Scenes/pong_ball.tscn")
 
 var P1Score = 0
 var P2Score = 0
-var Effects = ["Mitosis","Drunken Ball","Unpredictable Bounce","Micro Ball","Inflation","Bouncy Ball"]
+var Effects = ["Mitosis","Drunk Ball","Unpredictable Bounce","Micro Ball","Inflation"]
 var ActiveEffects =[]
-var MileStones = [3,7,11,15,18,20]
+var MileStones = [4,9,15,19]
 var MileStoneIndex = 0
 var BallCount = 0
 var MaxBalls= 5
@@ -20,8 +20,9 @@ func CheckThreshold():
 	var HigherScore = max(P1Score,P2Score)
 	if MileStoneIndex<MileStones.size() and HigherScore>=MileStones[MileStoneIndex]:
 		MileStoneIndex+=1
-		MysteryEffect()
 		ClearBalls()
+		MysteryEffect()
+		
 	else:
 		if BallCount==0:
 			SpawnBall()
@@ -57,6 +58,7 @@ func MysteryEffect():
 func SpawnBall():
 	BallCount+=1
 	var Ball = PongBall.instantiate()
+	Ball.ActiveEffects = ActiveEffects
 	Ball.global_position = Vector2(576,randi_range(50,600))
 	Ball.Scored.connect(OnScored)
 	add_child(Ball)
@@ -66,6 +68,7 @@ func SpawnClone(Position,Direction,StartSpeed):
 		return
 	BallCount+=1
 	var NewBall= PongBall.instantiate()
+	NewBall.ActiveEffects = ActiveEffects
 	NewBall.global_position = Position+Direction*20
 	NewBall.Scored.connect(OnScored)
 	add_child(NewBall)
