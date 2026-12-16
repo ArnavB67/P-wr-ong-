@@ -7,6 +7,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ubmik"]
 
 [node name="PongBall" type="CharacterBody2D" unique_id=571688476]
+collision_layer = 2
 script = ExtResource("1_hvie4")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=332641237]

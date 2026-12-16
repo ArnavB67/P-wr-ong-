@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cftpscnuoq82x"]
+
+[ext_resource type="PackedScene" uid="uid://b4uip47difa2y" path="res://Scenes/player.tscn" id="1_7r2hx"]
+[ext_resource type="Script" uid="uid://b824praw7ja3o" path="res://Scripts/GameManager.gd" id="1_m0pyd"]
+[ext_resource type="PackedScene" uid="uid://n3y7nv1y8onv" path="res://Scenes/player2.tscn" id="2_1lxd8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubmik"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbk8j"]
+bg_color = Color(0.1749846, 0.17498463, 0.17498448, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6t334"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbk8j"]
+size = Vector2(1155, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubmik"]
+size = Vector2(20, 651)
+
+[node name="PongTable" type="CanvasLayer" unique_id=353511140]
+script = ExtResource("1_m0pyd")
+metadata/_edit_vertical_guides_ = [1113.0]
+
+[node name="BackGround1" type="Panel" parent="." unique_id=1805925818]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ubmik")
+
+[node name="BackGround" type="Panel" parent="BackGround1" unique_id=1961176012]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 17.0
+offset_right = -16.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sbk8j")
+
+[node name="MiddleLine" type="Panel" parent="." unique_id=1534294108]
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_right = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6t334")
+
+[node name="Player" parent="." unique_id=1938993815 instance=ExtResource("1_7r2hx")]
+position = Vector2(71, 304.575)
+
+[node name="Player2" parent="." unique_id=1915772400 instance=ExtResource("2_1lxd8")]
+position = Vector2(1083, 304)
+
+[node name="Borders" type="Node" parent="." unique_id=311218983]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Borders" unique_id=720103483]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=345819577]
+position = Vector2(575.5, 8)
+shape = SubResource("RectangleShape2D_sbk8j")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Borders" unique_id=1913610869]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D2" unique_id=680977973]
+position = Vector2(575.5, 640.5)
+shape = SubResource("RectangleShape2D_sbk8j")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Borders" unique_id=2041418582]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D3" unique_id=54479128]
+position = Vector2(6, 322.5)
+shape = SubResource("RectangleShape2D_ubmik")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Borders" unique_id=476716822]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D4" unique_id=1614619742]
+position = Vector2(1146, 323)
+shape = SubResource("RectangleShape2D_ubmik")

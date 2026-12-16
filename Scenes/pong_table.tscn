@@ -21,6 +21,7 @@ size = Vector2(20, 651)
 
 [node name="PongTable" type="CanvasLayer" unique_id=353511140]
 script = ExtResource("1_m0pyd")
+metadata/_edit_vertical_guides_ = [1113.0]
 
 [node name="BackGround1" type="Panel" parent="." unique_id=1805925818]
 anchors_preset = 15
@@ -55,10 +56,10 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6t334")
 
 [node name="Player" parent="." unique_id=1938993815 instance=ExtResource("1_7r2hx")]
-position = Vector2(50, 304.575)
+position = Vector2(71, 304.575)
 
 [node name="Player2" parent="." unique_id=1915772400 instance=ExtResource("2_1lxd8")]
-position = Vector2(1101, 304)
+position = Vector2(1083, 304)
 
 [node name="Borders" type="Node" parent="." unique_id=311218983]
 
@@ -85,3 +86,33 @@ shape = SubResource("RectangleShape2D_ubmik")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D4" unique_id=1614619742]
 position = Vector2(1146, 323)
 shape = SubResource("RectangleShape2D_ubmik")
+
+[node name="P2Score" type="Label" parent="." unique_id=381829243]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 230.0
+offset_top = 32.0
+offset_right = 270.0
+offset_bottom = 55.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P1Score" type="Label" parent="." unique_id=641552015]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -270.0
+offset_top = 32.0
+offset_right = -230.0
+offset_bottom = 55.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
