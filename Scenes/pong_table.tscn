@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://b4uip47difa2y" path="res://Scenes/player.tscn" id="1_7r2hx"]
 [ext_resource type="Script" uid="uid://b824praw7ja3o" path="res://Scripts/GameManager.gd" id="1_m0pyd"]
 [ext_resource type="PackedScene" uid="uid://n3y7nv1y8onv" path="res://Scenes/player2.tscn" id="2_1lxd8"]
+[ext_resource type="AudioStream" uid="uid://dv2a3hqk7alrw" path="res://Assets/PointScored.wav" id="4_fwbjd"]
+[ext_resource type="AudioStream" uid="uid://by35yc8hcriya" path="res://Assets/WheelTick.wav" id="5_w22bg"]
+[ext_resource type="AudioStream" uid="uid://c0mkeplfjeltu" path="res://Assets/RandomChoice.wav" id="6_dkaoe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubmik"]
 bg_color = Color(1, 1, 1, 1)
@@ -120,6 +123,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Mystery" type="Panel" parent="." unique_id=1738221179]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -142,3 +146,16 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 48
 text = "NICE"
+
+[node name="PointScored" type="AudioStreamPlayer2D" parent="." unique_id=1504973272]
+process_mode = 3
+stream = ExtResource("4_fwbjd")
+
+[node name="WheelTick" type="AudioStreamPlayer2D" parent="." unique_id=1043589732]
+process_mode = 3
+stream = ExtResource("5_w22bg")
+max_polyphony = 4
+
+[node name="WheelWin" type="AudioStreamPlayer2D" parent="." unique_id=30780828]
+process_mode = 3
+stream = ExtResource("6_dkaoe")

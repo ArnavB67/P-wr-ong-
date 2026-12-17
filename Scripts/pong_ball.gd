@@ -10,6 +10,11 @@ signal Scored
 var ActiveEffects = []
 var BounceCount = 0
 var DrunkTime = 0
+var MitosisHitCooldown = 0
+var BallUnderFire = false
+@onready var collision: AudioStreamPlayer2D = $Collision
+@onready var smash: AudioStreamPlayer2D = $Smash
+@onready var smash_fire: AudioStreamPlayer2D = $SmashFire
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _ready() -> void:
@@ -19,6 +24,11 @@ func _ready() -> void:
 		scale= Vector2(0.5,0.5)
 
 func _process(delta: float) -> void:
+	if BallUnderFire and smash_fire.playing ==false:
+		smash_fire.play()
+	
+	if MitosisHitCooldown>0:
+		MitosisHitCooldown =max(0,MitosisHitCooldown-delta)
 	if global_position.x-collision_shape_2d.shape.radius*abs(scale.x)<=20:
 		Scored.emit("Left")
 		queue_free()
@@ -41,24 +51,35 @@ func _process(delta: float) -> void:
 		var Collider = Collision.get_collider()
 		ModerateAngle()
 		if "Unpredictable Bounce" in ActiveEffects:
-			var RandomAngle = randf_range(0.5,1)*[-1,1,1].pick_random()
+			var RandomAngle = randf_range(0.5,1)*[-1,1,1,1].pick_random()
 			var NewDirection = Direction.rotated(RandomAngle).normalized()
 			Direction = NewDirection
 			ModerateAngle()
 		if Collider.get("IsSmashing"):
 			Collider.SmashSuccess()
 			Speed = min(Speed*1.4,1500)
-			modulate = Color.RED
+			$MeshInstance2D.modulate = Color.RED
+			$SmashEffect.emitting = true
+			smash.play()
+			BallUnderFire = true
+			
 		elif Collider.has_method("Smash"):
 			Speed = min(Speed+10,1000)
-			modulate = Color.WHITE
+			$MeshInstance2D.modulate = Color.WHITE
+			$SmashEffect.emitting = false
+			collision.play()
+			BallUnderFire= false
+			if smash_fire.playing:
+				smash_fire.playing = false
+		else:
+			collision.play()
 		
 		if "Inflation" in ActiveEffects:
 			if scale.x<3:
 				scale*=1.1
 				global_position+=Collision.get_normal()*3
 		
-		if "Mitosis" in ActiveEffects and Collider.has_method("Smash"):
+		if "Mitosis" in ActiveEffects and Collider.has_method("Smash") and MitosisHitCooldown<=0:
 			BounceCount+=1
 			if BounceCount>=3:
 				BounceCount = 0

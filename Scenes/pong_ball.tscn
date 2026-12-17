@@ -1,10 +1,35 @@
 [gd_scene format=3 uid="uid://dyrlqt57hx1x1"]
 
 [ext_resource type="Script" uid="uid://pve5yqeppn1" path="res://Scripts/pong_ball.gd" id="1_hvie4"]
+[ext_resource type="AudioStream" uid="uid://bnb05bbi061h5" path="res://Assets/PaddleHit.wav" id="2_rwty4"]
+[ext_resource type="AudioStream" uid="uid://bq6gt4k62qgyd" path="res://Assets/Smash.wav" id="3_intps"]
+[ext_resource type="AudioStream" uid="uid://baky3godd8jt4" path="res://Assets/Fire.wav" id="4_intps"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_ubmik"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ubmik"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rwty4"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_hvie4"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hvie4"]
+gradient = SubResource("Gradient_hvie4")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_o12ka"]
+_data = [Vector2(0.008474581, 0.9911505), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ubmik"]
+offsets = PackedFloat32Array(0, 0.35221675, 0.68719214, 0.99753696)
+colors = PackedColorArray(1, 0.9490196, 0.5019608, 1, 1, 0.4509804, 0.050980393, 1, 0.8, 0.101960786, 0, 1, 0.2, 0, 0, 1)
 
 [node name="PongBall" type="CharacterBody2D" unique_id=571688476]
 collision_layer = 2
@@ -17,3 +42,32 @@ mesh = SubResource("SphereMesh_ubmik")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1427776453]
 shape = SubResource("CircleShape2D_ubmik")
+
+[node name="SmashEffect" type="CPUParticles2D" parent="." unique_id=1146340421]
+material = SubResource("CanvasItemMaterial_rwty4")
+emitting = false
+amount = 50
+texture = SubResource("GradientTexture2D_hvie4")
+lifetime = 0.17
+emission_shape = 2
+emission_sphere_radius = 11.16
+gravity = Vector2(0, 0)
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+radial_accel_min = -0.95
+radial_accel_max = 11.9
+scale_amount_min = 0.5
+scale_amount_max = 0.9
+scale_amount_curve = SubResource("Curve_o12ka")
+color_ramp = SubResource("Gradient_ubmik")
+
+[node name="Collision" type="AudioStreamPlayer2D" parent="." unique_id=1293001255]
+stream = ExtResource("2_rwty4")
+
+[node name="Smash" type="AudioStreamPlayer2D" parent="." unique_id=782480744]
+stream = ExtResource("3_intps")
+
+[node name="SmashFire" type="AudioStreamPlayer2D" parent="." unique_id=634820699]
+stream = ExtResource("4_intps")
+volume_db = -0.105
+pitch_scale = 1.31

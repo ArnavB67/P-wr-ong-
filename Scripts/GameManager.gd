@@ -4,6 +4,9 @@ extends CanvasLayer
 @onready var p_2_score: Label = $P2Score
 @onready var mystery: Panel = $Mystery
 @onready var label: Label = $Mystery/Label
+@onready var point_scored: AudioStreamPlayer2D = $PointScored
+@onready var wheel_tick: AudioStreamPlayer2D = $WheelTick
+@onready var wheel_win: AudioStreamPlayer2D = $WheelWin
 
 const PongBall:PackedScene = preload("res://Scenes/pong_ball.tscn")
 
@@ -18,7 +21,9 @@ var MaxBalls= 5
 
 func CheckThreshold():
 	var HigherScore = max(P1Score,P2Score)
-	if MileStoneIndex<MileStones.size() and HigherScore>=MileStones[MileStoneIndex]:
+	if HigherScore==21:
+		get_tree().paused =true
+	elif MileStoneIndex<MileStones.size() and HigherScore>=MileStones[MileStoneIndex]:
 		MileStoneIndex+=1
 		ClearBalls()
 		MysteryEffect()
@@ -43,13 +48,16 @@ func MysteryEffect():
 		for i in range(30):
 			Index = (Index+1)%AvailableEffects.size()
 			label.text = AvailableEffects[Index]
+			wheel_tick.pitch_scale= randf_range(0.95,1.05)
+			wheel_tick.play()
 			await get_tree().create_timer(Delay,true).timeout
 			Delay*=1.12
 	var ChosenEffect = AvailableEffects.pick_random()
 	ActiveEffects.append(ChosenEffect)
 	label.text = "!! "+ChosenEffect+" !!"
 	label.modulate = Color(1.0, 0.753, 0.259, 1.0)
-	await get_tree().create_timer(1.2,true).timeout
+	wheel_win.play()
+	await get_tree().create_timer(1.1,true).timeout
 	mystery.hide()
 	get_tree().paused = false
 	SpawnBall()
@@ -98,6 +106,7 @@ func OnScored(SideScored):
 		P1Score+=1
 	UpdateScoreBoard()
 	CheckThreshold()
+	point_scored.play()
 
 func UpdateScoreBoard():
 	p_1_score.text = str(P1Score)
