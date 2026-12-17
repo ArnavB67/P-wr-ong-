@@ -2,7 +2,7 @@ P(wr)ong is the classic pong game but with a few twists
 
 Just like classic pong game it is local multiplayer where you can move paddles up and down, smash the ball with timing.
 
-However after certain point threshold The Wheel of Penalties Spin , Whatever the wheel lands on is the penalty both players recieve
+However after certain point threshold(4,9,15,19) The Wheel of Penalties Spin , Whatever the wheel lands on is the penalty both players recieve
 
 The penalties Include:
 
