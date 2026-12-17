@@ -7,6 +7,9 @@ extends CanvasLayer
 @onready var point_scored: AudioStreamPlayer2D = $PointScored
 @onready var wheel_tick: AudioStreamPlayer2D = $WheelTick
 @onready var wheel_win: AudioStreamPlayer2D = $WheelWin
+@onready var pause_menu: Panel = $PauseMenu
+@onready var winner: Label = $GameOverMenu/Winner
+@onready var game_over_menu: Panel = $GameOverMenu
 
 const PongBall:PackedScene = preload("res://Scenes/pong_ball.tscn")
 
@@ -18,11 +21,13 @@ var MileStones = [4,9,15,19]
 var MileStoneIndex = 0
 var BallCount = 0
 var MaxBalls= 5
-
+var Paused = false
 func CheckThreshold():
 	var HigherScore = max(P1Score,P2Score)
 	if HigherScore==21:
-		get_tree().paused =true
+		Engine.time_scale = 0
+		game_over_menu.visible = true
+		winner.text = "Player 1 wins" if P1Score>P2Score else "Player 2 wins"
 	elif MileStoneIndex<MileStones.size() and HigherScore>=MileStones[MileStoneIndex]:
 		MileStoneIndex+=1
 		ClearBalls()
@@ -91,12 +96,21 @@ func ClearBalls():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	pause_menu.visible = false
+	game_over_menu.visible =false
+	Engine.time_scale =1 
 	SpawnBall()
 	mystery.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if Paused:
+		Engine.time_scale = 0
+	else:
+		Engine.time_scale = 1
+	if Input.is_action_just_pressed("Pause"):
+		Paused = not Paused
+		pause_menu.visible = not pause_menu.visible
 
 func OnScored(SideScored):
 	BallCount = max(BallCount-1,0)
@@ -111,3 +125,16 @@ func OnScored(SideScored):
 func UpdateScoreBoard():
 	p_1_score.text = str(P1Score)
 	p_2_score.text = str(P2Score)
+
+
+func _on_resume_button_pressed() -> void:
+	pause_menu.visible = false
+	Engine.time_scale =1
+	Paused = false
+
+func _on_main_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+
+
+func _on_play_again_button_pressed() -> void:
+	get_tree().reload_current_scene()

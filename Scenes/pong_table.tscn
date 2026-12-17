@@ -25,6 +25,77 @@ size = Vector2(20, 651)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nfl04"]
 bg_color = Color(0, 0, 0, 0.5882353)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fwbjd"]
+bg_color = Color(0.12591082, 0.12591085, 0.12591076, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.82605994, 0.82606006, 0.8260599, 1)
+shadow_color = Color(0.026175609, 0.026175614, 0.026175594, 0.6)
+shadow_size = 8
+shadow_offset = Vector2(-7.66, 7.46)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w22bg"]
+bg_color = Color(0.27899086, 0.2789908, 0.27899083, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.8666667, 0.8666667, 0.8666667, 0.09803922)
+shadow_size = 4
+shadow_offset = Vector2(-3.99, 3.325)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkaoe"]
+bg_color = Color(0.27899086, 0.2789908, 0.27899083, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.8666667, 0.8666667, 0.8666667, 0.09803922)
+shadow_size = 4
+shadow_offset = Vector2(-3.99, 3.325)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sjc4x"]
+bg_color = Color(0.17785355, 0.17785344, 0.17785347, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.8666667, 0.8666667, 0.8666667, 0.09803922)
+shadow_size = 4
+shadow_offset = Vector2(-3.99, 3.325)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qumyw"]
+bg_color = Color(0.27899086, 0.2789908, 0.27899083, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.8666667, 0.8666667, 0.8666667, 0.09803922)
+shadow_size = 4
+shadow_offset = Vector2(-3.99, 3.325)
+
 [node name="PongTable" type="CanvasLayer" unique_id=353511140]
 script = ExtResource("1_m0pyd")
 
@@ -159,3 +230,168 @@ max_polyphony = 4
 [node name="WheelWin" type="AudioStreamPlayer2D" parent="." unique_id=30780828]
 process_mode = 3
 stream = ExtResource("6_dkaoe")
+
+[node name="PauseMenu" type="Panel" parent="." unique_id=1688731216]
+visible = false
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -144.0
+offset_right = 260.0
+offset_bottom = 144.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fwbjd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=558313403]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -44.0
+offset_right = 142.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=592264366]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_w22bg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dkaoe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sjc4x")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qumyw")
+text = "RESUME"
+
+[node name="MainMenuButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1373929616]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_w22bg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dkaoe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sjc4x")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qumyw")
+text = "MAIN MENU"
+
+[node name="Label" type="Label" parent="PauseMenu" unique_id=1419077391]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -92.5
+offset_top = 17.0
+offset_right = 92.5
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+
+[node name="GameOverMenu" type="Panel" parent="." unique_id=1413059157]
+visible = false
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -144.0
+offset_right = 260.0
+offset_bottom = 144.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fwbjd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverMenu" unique_id=1066098470]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -44.0
+offset_right = 142.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="PlayAgainButton" type="Button" parent="GameOverMenu/VBoxContainer" unique_id=1083284627]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_w22bg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dkaoe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sjc4x")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qumyw")
+text = "Play Again"
+
+[node name="MainMenuButton" type="Button" parent="GameOverMenu/VBoxContainer" unique_id=84777888]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_w22bg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dkaoe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sjc4x")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_qumyw")
+text = "MAIN MENU"
+
+[node name="Label" type="Label" parent="GameOverMenu" unique_id=450973736]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -127.0
+offset_top = 17.0
+offset_right = 58.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 48
+text = "Game"
+
+[node name="Label2" type="Label" parent="GameOverMenu" unique_id=1544788217]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 17.0
+offset_top = 17.0
+offset_right = 202.0
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Over"
+
+[node name="Winner" type="Label" parent="GameOverMenu" unique_id=1453902415]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 75.0
+offset_right = 314.0
+offset_bottom = 98.0
+text = "Player 1 Wins"
+
+[connection signal="pressed" from="PauseMenu/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="GameOverMenu/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="GameOverMenu/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

@@ -1,0 +1,406 @@
+[gd_scene format=3 uid="uid://kf833n5aw8e1"]
+
+[ext_resource type="Script" uid="uid://b7o2p66fo66w2" path="res://Scripts/main_menu.gd" id="1_28flt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubmik"]
+bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbk8j"]
+bg_color = Color(0.07444575, 0.07444573, 0.07444569, 1)
+border_width_top = 4
+border_width_bottom = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6t334"]
+bg_color = Color(0.44705883, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ubmik"]
+
+[sub_resource type="Gradient" id="Gradient_28flt"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sbk8j"]
+gradient = SubResource("Gradient_28flt")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_erv1k"]
+bg_color = Color(1, 0.24313726, 0.29803923, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8534875, 0.85348773, 0.85348743, 1)
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nfl04"]
+bg_color = Color(0.27899086, 0.2789908, 0.27899083, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.8666667, 0.8666667, 0.8666667, 0.09803922)
+shadow_size = 4
+shadow_offset = Vector2(-3.99, 3.325)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28flt"]
+bg_color = Color(0.27899086, 0.2789908, 0.27899083, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.8666667, 0.8666667, 0.8666667, 0.09803922)
+shadow_size = 4
+shadow_offset = Vector2(-3.99, 3.325)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48xlc"]
+bg_color = Color(0.17785355, 0.17785344, 0.17785347, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.8666667, 0.8666667, 0.8666667, 0.09803922)
+shadow_size = 4
+shadow_offset = Vector2(-3.99, 3.325)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ehe0"]
+bg_color = Color(0.27899086, 0.2789908, 0.27899083, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.8666667, 0.8666667, 0.8666667, 0.09803922)
+shadow_size = 4
+shadow_offset = Vector2(-3.99, 3.325)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ci4y"]
+bg_color = Color(0.07450981, 0.07450981, 0.07450981, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[node name="MainMenu" type="CanvasLayer" unique_id=73738165]
+script = ExtResource("1_28flt")
+
+[node name="BackGround" type="Panel" parent="." unique_id=429045853]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ubmik")
+
+[node name="Panel" type="Panel" parent="." unique_id=199673328]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -453.0
+offset_top = -145.0
+offset_right = 485.0
+offset_bottom = 316.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.9600003, 0.92)
+theme_override_styles/panel = SubResource("StyleBoxFlat_sbk8j")
+
+[node name="Panel" type="Panel" parent="Panel" unique_id=592340600]
+layout_mode = 0
+offset_left = -107.0
+offset_bottom = 461.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6t334")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Panel/Panel" unique_id=1220937448]
+position = Vector2(54.91668, 126.08695)
+scale = Vector2(60.485153, 60.869564)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Panel/Panel" unique_id=582790242]
+position = Vector2(54.91668, 206.52173)
+scale = Vector2(16.685562, 17.391268)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Panel/Panel" unique_id=1202263451]
+position = Vector2(54.91668, 245.65216)
+scale = Vector2(16.685562, 17.391268)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="MeshInstance2D4" type="MeshInstance2D" parent="Panel/Panel" unique_id=978984580]
+position = Vector2(37.208355, 227.17389)
+scale = Vector2(16.685562, 17.391268)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="MeshInstance2D5" type="MeshInstance2D" parent="Panel/Panel" unique_id=445450685]
+position = Vector2(72.62502, 227.17389)
+scale = Vector2(16.685562, 17.391268)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=2078491004]
+layout_mode = 0
+offset_left = 938.0
+offset_right = 1045.0
+offset_bottom = 461.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_erv1k")
+
+[node name="MeshInstance2D6" type="MeshInstance2D" parent="Panel/Panel2" unique_id=1262736914]
+position = Vector2(53.666298, 219.56522)
+scale = Vector2(60.485157, 60.869564)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="MeshInstance2D7" type="MeshInstance2D" parent="Panel/Panel2" unique_id=755807083]
+position = Vector2(53.666298, 107.60864)
+scale = Vector2(16.685562, 17.391268)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="MeshInstance2D8" type="MeshInstance2D" parent="Panel/Panel2" unique_id=1333664806]
+position = Vector2(53.666298, 146.73907)
+scale = Vector2(16.685562, 17.391268)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="MeshInstance2D9" type="MeshInstance2D" parent="Panel/Panel2" unique_id=119418413]
+position = Vector2(35.957985, 128.26083)
+scale = Vector2(16.685562, 17.391268)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="MeshInstance2D10" type="MeshInstance2D" parent="Panel/Panel2" unique_id=436614066]
+position = Vector2(71.37467, 128.26083)
+scale = Vector2(16.685562, 17.391268)
+mesh = SubResource("SphereMesh_ubmik")
+texture = SubResource("GradientTexture2D_sbk8j")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1951790585]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -204.41675
+offset_top = -118.54348
+offset_right = 203.41614
+offset_bottom = 92.45651
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="StartButton" type="Button" parent="Panel/VBoxContainer" unique_id=878013383]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_nfl04")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_28flt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_48xlc")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1ehe0")
+text = "START"
+
+[node name="OptionButton" type="Button" parent="Panel/VBoxContainer" unique_id=2089661988]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_nfl04")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_28flt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_48xlc")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1ehe0")
+text = "OPTIONS"
+
+[node name="QuitButton" type="Button" parent="Panel/VBoxContainer" unique_id=21879046]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_nfl04")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_28flt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_48xlc")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1ehe0")
+text = "QUIT"
+
+[node name="Label" type="Label" parent="." unique_id=137434697]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -223.5
+offset_top = 22.0
+offset_right = 223.5
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_font_sizes/font_size = 80
+text = "P          ONG?"
+
+[node name="Label" type="Label" parent="Label" unique_id=354339959]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 80
+text = "   (WR)"
+
+[node name="OptionsMenu" type="Panel" parent="." unique_id=1696458393]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -457.0
+offset_top = -145.0
+offset_right = 451.0
+offset_bottom = 279.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5ci4y")
+
+[node name="Player1Box" type="VBoxContainer" parent="OptionsMenu" unique_id=77922557]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 114.0
+offset_right = 391.0
+offset_bottom = 318.0
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="OptionsMenu/Player1Box" unique_id=262823549]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "PLAYER 1"
+
+[node name="Label2" type="Label" parent="OptionsMenu/Player1Box" unique_id=1849279364]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "UP --> W"
+
+[node name="Label3" type="Label" parent="OptionsMenu/Player1Box" unique_id=131368014]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "DOWN --> S"
+
+[node name="Label4" type="Label" parent="OptionsMenu/Player1Box" unique_id=1480569688]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "SMASH --> SPACE BAR"
+
+[node name="Player2Box" type="VBoxContainer" parent="OptionsMenu" unique_id=381562704]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 114.0
+offset_right = 877.0
+offset_bottom = 318.0
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="OptionsMenu/Player2Box" unique_id=2131058597]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+text = "PLAYER 2"
+
+[node name="Label2" type="Label" parent="OptionsMenu/Player2Box" unique_id=602199061]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+text = "UP --> UP ARROW"
+
+[node name="Label3" type="Label" parent="OptionsMenu/Player2Box" unique_id=611853868]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+text = "DOWN --> DOWN ARROW"
+
+[node name="Label4" type="Label" parent="OptionsMenu/Player2Box" unique_id=1486305996]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+text = "SMASH --> ENTER"
+
+[node name="Label" type="Label" parent="OptionsMenu" unique_id=883505987]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -137.0
+offset_top = 16.0
+offset_right = 117.0
+offset_bottom = 83.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "CONTROLS"
+
+[node name="BackButton" type="Button" parent="OptionsMenu" unique_id=1402786269]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -71.0
+offset_right = 108.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.24313726, 0.29803923, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_nfl04")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_28flt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_48xlc")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1ehe0")
+text = "BACK"
+
+[connection signal="pressed" from="Panel/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="OptionsMenu/BackButton" to="." method="_on_back_button_pressed"]
